@@ -4,347 +4,363 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personal Website</title>
+  
   <style>
-    html {
-      scroll-behavior: smooth;
+    /* --- Google Font Import --- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    /* --- Reset & Modern CSS Variables --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-dark: #0f172a;
+      --secondary-dark: #1e293b;
+      --accent-blue: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: larger;
-      margin: 0;
-      padding: 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+
+    /* --- Hero Section --- */
+    .first-page {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+      color: #ffffff;
+      padding: 80px 20px 60px;
+      text-align: center;
       position: relative;
-      font-weight: 330;
     }
 
-    h1 {
-      margin-top: 60px;
-      margin-bottom: 100px;
-      font-size: 30px;
-      text-align: center;
-      text-transform: uppercase;
-      font-weight: 480;
-    }
-
-    .profession {
-      text-align: center;
-      text-transform: uppercase;
-      color: black;
-      border: 0;
-      border-width: thin;
-      margin-left: 2pt;
-      padding: 5px;
-      display: inline-block;
-      font-size: 10pt;
-    }
-
-    .professiontop {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 3pt;
-    }
-
-    #professional {
-      font-size: larger;
-      font-weight: 400;
-    }
-
-    h2 {
-      margin-top: 25px;
-      margin-bottom: 25px;
-      font-size: 30px;
-      text-align: center;
-    }
-
-    h3 {
+    .first-page h1 {
+      font-size: 1.25rem;
       font-weight: 500;
-      margin: 3px;
-      color: black;
-      font-variant: normal;
-      margin-left: 12px;
-      text-decoration: none;
-    }
-
-    h4 {
-      font-size: medium;
-      margin-left: 12px;
-      text-decoration: underline;
-    }
-
-    ul {
-      list-style: inherit;
-      margin-right: 0px;
-    }
-
-    ol {
-      font-size: medium;
-      list-style-type: decimal;
-      margin-right: 0px;
-    }
-
-    #other {
-      margin-left: 20px;
-      margin-top: 40px;
-      text-decoration: none;
-      font-weight: 380;
-      font-size: large;
-    }
-
-    p {
-      font-size: medium;
-      margin: 12px;
-      text-align: justify;
+      letter-spacing: 3px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 25px;
     }
 
     .contact-btn {
-      display: inline-block;
-      padding: 10px 20px;
-      background-color: white;
-      border: 1px solid black;
-      color: black;
-      text-decoration: none;
-      border-radius: 0px;
       position: absolute;
-      top: 20px;
-      right: 20px;
+      top: 25px;
+      right: 25px;
+      background-color: var(--accent-blue);
+      color: #ffffff !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
     }
 
     .contact-btn:hover {
-      background-color: green;
-      color: white;
-    }
-
-    .contact-btn:active {
-      background-color: red;
-      color: white;
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
     .profile {
-      text-align: center;
-      text-transform: uppercase;
-      margin-top: 20px;
-      margin-bottom: 20px;
-      font-weight: 400;
-    }
-
-    .profile img {
-      display: block;
-      margin: 0 auto;
-      border: 1px solid black;
-      width: 250px;
-      height: auto;
-      margin-bottom: 3px;
-    }
-
-    .profile figcaption {
-      margin-top: 10px;
-      font-size: 20px;
-    }
-
-    .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 10px;
-      box-sizing: border-box;
-      margin-right: 0px;
-    }
-
-    .left-column,
-    .right-column {
-      width: 48%;
-      box-sizing: border-box;
-      margin-top: 50px;
-    }
-
-    .about_me {
-      font-size: large;
-      padding: 10px;
-      margin: 2px;
-    }
-
-    .databox {
-      font-size: medium;
-      border: thin solid black;
-      padding: 10px;
       margin-bottom: 15px;
     }
 
-    #contact {
-      width: 100%;
-      background-color: black;
-      padding: 15px;
-      margin-top: 20px;
-      box-sizing: border-box;
+    .profile img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      margin: 0 auto 15px;
+    }
+
+    .profile figcaption {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .professiontop {
+      margin-top: 10px;
+    }
+
+    .profession {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* --- Main Layout Grid --- */
+    .container {
+      max-width: 1140px;
+      margin: 40px auto;
+      padding: 0 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
+      gap: 30px;
+      background-color: transparent;
     }
 
-    #Contacts {
-      margin-top: 60px;
-      text-decoration: underline;
+    .left-column {
+      flex: 3;
+      width: auto;
+      margin-top: 0;
     }
 
-    #contact a {
-      display: inline-block;
-      padding: 8px 12px;
-      background-color: white;
-      color: black;
-      text-decoration: none;
-      border: 1px solid whitesmoke;
-      margin: 4px;
-      border-radius: 0px;
+    .right-column {
+      flex: 2;
+      width: auto;
+      margin-top: 0;
     }
 
-    a {
-      text-decoration: none;
-      color: blue;
+    /* --- Content Section Cards --- */
+    .about_me, .databox {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 25px;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .databox:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* --- Typography Rules --- */
+    h2, h3, h4 {
+      color: var(--primary-dark);
       font-weight: 600;
     }
 
-    .school-link:hover {
-      background-color: blue;
-      color: white;
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
     }
 
-    .school-link:active {
-      background-color: red;
-      color: white;
+    .about_me > h3, 
+    .right-column > h3, 
+    .databox h3 {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
     }
 
-    #contact a:hover {
-      background-color: green;
-      color: white;
+    #hire {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 20px;
     }
 
-    #contact a:active {
-      background-color: red;
-      color: white;
+    p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin: 0 0 15px 0;
+      text-align: left;
     }
 
-    .contact {
-      color: black;
-      text-align: center;
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* --- List Styling --- */
+    ol, ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+      color: var(--text-muted);
+    }
+
+    ol {
+      list-style-type: decimal;
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    li h3 {
+      font-size: 1.1rem;
+      margin-top: 10px;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Service / Skill Highlighting Badges */
+    span, .profitient {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-block;
+    }
+
+    /* --- Contact Form Styling --- */
+    #sendme h3 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-top: 10px;
+      margin-bottom: 15px;
     }
 
     .message-box {
-      width: 100%;
-      margin: 20px 0px;
-      padding: 20px;
-      border: 1px solid white;
-      background-color: black;
-      color: white;
-      box-sizing: border-box;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
 
     .message-box label {
       display: block;
-      margin-top: 30px;
-      margin-bottom: 5px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 6px;
+      color: var(--text-main);
     }
 
     .message-box input,
     .message-box textarea {
       width: 100%;
-      padding: 8px;
-      box-sizing: border-box;
-      margin-top: 0;
-      margin-bottom: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background-color: #f8fafc;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .message-box input:focus,
+    .message-box textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     .message-box button {
-      background-color: white;
-      color: black;
-      padding: 10px 15px;
+      width: 100%;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      padding: 12px;
       border: none;
-      border-radius: 0px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
-      display: inline-block;
-      position: static;
-    }
-
-    .message-box button:active {
-      background-color: red;
-      color: white;
+      transition: background-color 0.2s ease;
     }
 
     .message-box button:hover {
-      background-color: green;
-      color: white;
+      background-color: var(--accent-hover);
     }
 
-    #sendme {
-      color: red;
-      margin-top: 70px;
+    /* --- Footer & Quick Contact Navigation --- */
+    #Contacts {
+      text-align: center;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      text-decoration: none;
+      font-size: 1.3rem;
     }
 
-    .github-link:hover {
-      background-color: blue;
-      color: white;
+    #contact {
+      background: var(--primary-dark);
+      padding: 35px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 0;
     }
 
-    .github-link:active {
-      background-color: red;
-      color: white;
+    #contact a {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
     }
 
-    .portfolio:hover {
-      background-color: blue;
-      color: white;
-    }
-
-    .portfolio:active {
-      background-color: red;
-      color: white;
+    #contact a:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      text-decoration: none;
+      transform: translateY(-2px);
     }
 
     .footer {
-      font-size: xx-small;
+      text-align: center;
+      padding: 25px 20px;
+      background: #090d16;
+      color: #64748b;
+      font-size: 0.85rem;
     }
 
-    span {
-      background-color: yellow;
-      font-weight: 380;
-      font-size: medium;
+    /* --- Mobile Responsiveness --- */
+    @media (max-width: 850px) {
+      .container {
+        flex-direction: column;
+        margin: 20px auto;
+      }
+      
+      .contact-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+
+      .first-page {
+        padding: 40px 20px 40px;
+      }
     }
-
-    #messageme {
-      background-color: #008cff;
-    }
-
-    #hire {
-      margin-bottom: 25px;
-      margin-left: 0px;
-      font-weight: 600;
-    }
-    @media (max-width: 768px) {
-  .container {
-    flex-direction: column;
-  }
-
-  .left-column,
-  .right-column {
-    width: 100%;
-    margin-top: 20px;
-  }
-  }
-
-  .profitient {
-  background-color: transparent;
-  font-weight: 600;
-  }
-
   </style>
 </head>
 <body>
   <div class="first-page">
-    <h1>Wellcome to my personal website</h1>
+    <h1>Welcome</h1>
 
     <a href="#contact" class="contact-btn">Contact Me</a>
 
@@ -367,14 +383,14 @@
           I am a first-degree graduate junior Accountant. I studied Accounting and Finance at
           <a href="https://uu.edu.et/" target="_blank" class="school-link">Unity University</a>
           in Gergi campus, where I developed a solid understanding of financial systems and business practices.
-          I have the foundational knowledge and understanding in accounting principles, accounting cycles,
-          debit and credit balance, bank reconciliation, chart of account, general ledger, income statement,
-          balance sheet, and cash flow statements.
+          I have foundational knowledge in accounting principles, accounting cycles,
+          debit and credit balance, bank reconciliation, chart of accounts, general ledgers, income statements,
+          balance sheets, and cash flow statements.
         </p>
 
         <p>
-          After my graduation on Feb 28, 2025, I made research to build accounting software skills.
-          Finally, QuickBooks Online fit me because it offers training and badges free of charge,
+          After my graduation on Feb 28, 2025, I did research to build accounting software skills.
+          QuickBooks Online fit me because it offers training and badges free of charge,
           so I immediately started learning in QuickBooks Online to gain hands-on practical experience.
           Now I have finished ProAdvisor Level 1, Level 2, and bookkeeper training. During the training,
           I successfully completed projects and did comprehensive practice. I am always learning and practicing,
@@ -387,7 +403,7 @@
 
         <ol>
           <li>
-            <h3><span>Amharic-English Vise Versa Translator</span></h3>
+            <h3><span>Amharic-English Vice Versa Translator</span></h3>
             <p>
               Alongside my academic background in accounting and finance, I have gained practical 
               experience as an Amharic–English translator through freelance client work and personal  
@@ -419,7 +435,6 @@
               apply formulas, and present results in a simple and understandable way. I am continuously 
               improving my ability to turn data into meaningful information that supports decision-making.
             </p>
-
           </li>
 
           <li>
@@ -435,17 +450,13 @@
               building my skills. As part of this journey, I developed this personal website as my first
               self-initiated project. It serves as a platform to introduce myself, present my skills, and
               showcase my work. While building this site, I applied my knowledge of HTML and CSS to create
-              a clean layout, organize content effectively, and implement basic styling. I am strongly
-              curious to add interactivity by applying JavaScript to my page and see how it can have more
-              interesting features. This project has given me valuable hands-on experience in structuring
-              webpages and understanding how front-end development works in practice.
+              a clean layout, organize content effectively, and implement basic styling.
             </p>
 
             <p>
               I am eager to take on web development roles where I can contribute, learn, and grow.
               I am open to opportunities that allow me to apply my current skills while gaining real-world
-              experience. I am committed to improving continuously, adapting to new challenges, and
-              delivering reliable and thoughtful work.
+              experience.
             </p>
           </li>
         </ol>
@@ -483,8 +494,7 @@
             <h3>How much do I want to earn?</h3>
             <p>
               I am seeking $3 USD per hour or approximately $200 USD per month, though I am open to
-              negotiation depending on the scope of work. I am also willing to assist with volunteer or
-              trial setups to demonstrate my skills.
+              negotiation depending on the scope of work.
             </p>
           </li>
 
@@ -492,8 +502,7 @@
             <h3>If work is not satisfactory</h3>
             <p>
               If the work does not meet expectations, I am committed to listening carefully to my client’s
-              feedback, promptly correcting any issues, and making the necessary improvements to ensure
-              satisfaction.
+              feedback, promptly correcting any issues, and making the necessary improvements.
             </p>
           </li>
         </ul>
@@ -539,11 +548,9 @@
           <li>Accurate interpretation of culturally specific expressions, idioms, and terminology</li>
           <li>Proofreading and reviewing translations for grammar, clarity, accuracy, and consistency</li>
           <li>Translation of specialized content, including legal, medical, and other documents</li>
-          <li>Maintaining the original meaning, tone, context, and intended message</li>
-          <li>Handling sensitive content with professionalism, confidentiality, and cultural awareness</li>
         </ul>
         <p>
-        <strong>Languages:</strong> <span class="profitient">Amharic ↔ English</span>
+          <strong>Languages:</strong> <span class="profitient">Amharic ↔ English</span>
         </p>
       </div>
 
@@ -551,35 +558,25 @@
         <h3>As a Web Developer</h3>
         <p>
           This website is my first self-developed project, created to demonstrate my web development
-          skills and to showcase my training.
-
-        <p>
-          Through this project and my learning, I have developed the ability to:
-
+          skills and showcase my training.
         </p>
-          
-        </p>
+        <p>Through this project, I have developed the ability to:</p>
         <ul>
           <li>Build simple websites using HTML, CSS, and JavaScript</li>
           <li>Create page structure and organize web content clearly</li>
           <li>Style layouts, colors, fonts, and spacing with CSS</li>
           <li>Add basic interactive features using JavaScript</li>
           <li>Edit and improve existing front-end web pages</li>
-          <li>Create simple responsive pages that work better on different screen sizes</li>
+          <li>Create simple responsive pages that work across screen sizes</li>
         </ul>
-
-        <p>
-          Proficient in <span class="profitient">VS code</span>
-
-        </p>
-
+        <p>Proficient in <span class="profitient">VS Code</span></p>
       </div>
 
       <div class="databox">
         <h3>As a Data Analyst</h3>
         <p>
           I have completed a data analysis project using a sample dataset, which helped me
-          understand the full process from preparing the data to presenting the results.
+          understand the full process from preparing data to presenting results.
         </p>
         <p>I worked on:</p>
         <ul>
@@ -591,25 +588,21 @@
         </ul>
 
         <p>
-          Alongside this, I am also skilled in <span>data entry</span>, with a strong focus on accuracy,
-          consistency, and efficient handling of information. This experience has strengthened my 
-          analytical thinking and attention to detail, providing a solid foundation for data-related tasks.
+          Alongside this, I am skilled in <span>Data Entry</span>, with a strong focus on accuracy,
+          consistency, and efficient handling of information.
         </p>
 
         <p>
-          Proficient in <span class="profitient">Microsoft Excel</span> & <span class="profitient">Google 
-            Spreadsheet</span>
-
+          Proficient in <span class="profitient">Microsoft Excel</span> & <span class="profitient">Google Sheets</span>
         </p>
-
       </div>
 
       <div class="databox">
         <h3>My Work</h3>
         <p>
-          You can see my first website projects on
+          You can see my website projects on
           <a href="https://www.github.com/belabela" target="_blank" class="github-link">GitHub</a>.
-          If you need to see my portfolio for my translation & data analysis project, you can see
+          If you need to see my portfolio for translation & data analysis projects, click
           <a href="portfolio.html" target="_blank" class="portfolio">here</a>.
         </p>
       </div>
@@ -629,7 +622,7 @@
         <input type="email" id="email" name="email" required>
 
         <label for="message">Message:</label>
-        <textarea id="message" name="message" rows="6" cols="40" required></textarea>
+        <textarea id="message" name="message" rows="6" required></textarea>
 
         <input type="hidden" name="_next" value="thankyou.html">
 
@@ -638,7 +631,7 @@
     </div>
   </div>
 
-  <h3 class="contact" id="Contacts">Contact options</h3>
+  <h3 class="contact" id="Contacts">Contact Options</h3>
   <div id="contact">
     <a href="mailto:abel.d.gebeyehu@gmail.com">Email</a>
     <a href="https://wa.me/251945184147" target="_blank">WhatsApp</a>
@@ -649,7 +642,7 @@
   </div>
 
   <footer class="footer">
-    <p>Developed by [Abel Demessie]. © 2026</p>
+    <p>Developed by Abel Demessie. © 2026</p>
   </footer>
 </body>
 </html>
